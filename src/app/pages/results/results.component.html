@@ -1,0 +1,48 @@
+<div class="container">
+  <div class="header">
+    <button (click)="backToHome()">← Back</button>
+    <h1>Search Results</h1>
+    <span>Results for: "{{ q || 'all' }}"</span>
+  </div>
+
+  @if (loading) {
+    <p>Loading recipes...</p>
+  }
+
+  @if (!loading && totalCount === 0) {
+    <p>@if (q) {
+      No recipes found for "{{ q }}".
+    } @else {
+      Please enter a search term to find specific recipes.
+    }</p>
+  }
+
+  @if (!loading && totalCount > 0) {
+    <p>Showing {{ results.length }} of {{ totalCount }} recipes</p>
+  }
+
+  @if (!loading && results.length > 0) {
+    <div class="recipes-grid">
+      @for (recipe of results; track recipe.id) {
+        <div class="recipe-card">
+          @if (recipe.imageUrl) {
+            <img [src]="recipe.imageUrl" [alt]="recipe.title">
+          } @else {
+            <div class="no-image">No image</div>
+          }
+          <div class="recipe-content">
+            <h3>{{ recipe.title }}</h3>
+            <p>{{ recipe.description || 'No description available' }}</p>
+            <button (click)="goToDetail(recipe.id)">View Details</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (hasMore) {
+      <div class="load-more">
+        <button (click)="loadMore()">Load More Recipes</button>
+      </div>
+    }
+  }
+</div>

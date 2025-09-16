@@ -1,0 +1,40 @@
+<div class="container">
+  <h1>Recipe Finder</h1>
+  <p>Search for your favorite recipes</p>
+  
+  <div class="search-box">
+    <input 
+      type="text" 
+      placeholder="Search recipes..." 
+      [formControl]="search"
+      (keydown.enter)="goToResults()">
+    <button (click)="goToResults()">Search</button>
+  </div>
+
+  @if (loading) {
+    <p>Loading...</p>
+  }
+
+  @if (!loading && suggestions.length > 0) {
+    <div class="suggestions">
+      <h3>@if (search.value) {
+        Suggestions:
+      } @else {
+        Featured Recipes:
+      }</h3>
+      @for (recipe of suggestions; track recipe.id) {
+        <div class="recipe-item">
+          @if (recipe.imageUrl) {
+            <img [src]="recipe.imageUrl" [alt]="recipe.title">
+          }
+          <div class="recipe-info">
+            <h4>{{ recipe.title }}</h4>
+            <p>{{ recipe.description || 'No description available' }}</p>
+          </div>
+          <button (click)="goToDetail(recipe.id)">View</button>
+        </div>
+      }
+      <button class="see-all" (click)="goToResults()">See all results</button>
+    </div>
+  }
+</div>
